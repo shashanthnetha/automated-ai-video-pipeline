@@ -1,0 +1,1886 @@
+{
+    "name": "Integration RSS",
+    "flow": [
+        {
+            "id": 1,
+            "module": "rss:TriggerNewArticle",
+            "version": 4,
+            "parameters": {
+                "url": "https://techcrunch.com/feed/",
+                "gzip": true,
+                "include": [],
+                "password": "",
+                "username": "",
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "restore": {},
+                "parameters": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of returned items",
+                        "required": true
+                    },
+                    {
+                        "name": "username",
+                        "type": "text",
+                        "label": "User name"
+                    },
+                    {
+                        "name": "password",
+                        "type": "text",
+                        "label": "Password"
+                    },
+                    {
+                        "name": "include",
+                        "type": "select",
+                        "label": "Process RSS fields",
+                        "multiple": true,
+                        "validate": {
+                            "enum": [
+                                "google-merchant-center",
+                                "itunes"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "gzip",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "title",
+                        "type": "text",
+                        "label": "Title"
+                    },
+                    {
+                        "name": "description",
+                        "type": "text",
+                        "label": "Description"
+                    },
+                    {
+                        "name": "summary",
+                        "type": "text",
+                        "label": "Summary"
+                    },
+                    {
+                        "name": "author",
+                        "type": "text",
+                        "label": "Author"
+                    },
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL"
+                    },
+                    {
+                        "name": "dateUpdated",
+                        "type": "date",
+                        "label": "Date updated"
+                    },
+                    {
+                        "name": "dateCreated",
+                        "type": "date",
+                        "label": "Date created"
+                    },
+                    {
+                        "name": "comments",
+                        "type": "url",
+                        "label": "Comments"
+                    },
+                    {
+                        "name": "image",
+                        "spec": [
+                            {
+                                "name": "title",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Image"
+                    },
+                    {
+                        "name": "categories",
+                        "spec": {
+                            "type": "text"
+                        },
+                        "type": "array",
+                        "label": "Categories"
+                    },
+                    {
+                        "name": "source",
+                        "spec": [
+                            {
+                                "name": "title",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Source"
+                    },
+                    {
+                        "name": "enclosures",
+                        "spec": [
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            },
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "Type"
+                            },
+                            {
+                                "name": "length",
+                                "type": "number",
+                                "label": "Length"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Enclosures"
+                    },
+                    {
+                        "help": "Other RSS fields. All values are in text format.",
+                        "name": "rssFields",
+                        "spec": [
+                            {
+                                "name": "title",
+                                "type": "text",
+                                "label": "title"
+                            },
+                            {
+                                "name": "link",
+                                "type": "text",
+                                "label": "link"
+                            },
+                            {
+                                "name": "pubdate",
+                                "type": "text",
+                                "label": "pubdate"
+                            },
+                            {
+                                "name": "category",
+                                "type": "text",
+                                "label": "category"
+                            },
+                            {
+                                "name": "guid",
+                                "type": "text",
+                                "label": "guid"
+                            },
+                            {
+                                "name": "description",
+                                "type": "text",
+                                "label": "description"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "RSS fields"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "google-vertex-ai:createAMultimodalPrompt",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 4281597
+            },
+            "mapper": {
+                "topP": "1",
+                "model": "gemini-2.0-flash-001",
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": "You are an expert Instagram Reel producer.\nThe trending topic is: {{1.title}}\nContext: {{1.description}}\n\nYour Goal: Write a viral 30-second script (approx 80 words) and 3 image prompts.\n\nOutput STRICTLY in this JSON format:\n{\n\"script\": \"Write the full voiceover script here...\",\n\"image_prompt_1\": \"A photorealistic cinematic shot of...\",\n\"image_prompt_2\": \"A highly detailed close-up of...\",\n\"image_prompt_3\": \"A 4k drone shot of...\"\n}\nCRITICAL: Return ONLY raw JSON. Do NOT use markdown formatting (no json or ). Do not add any conversational text."
+                    }
+                ],
+                "projectId": "YOUR_GCP_PROJECT_ID",
+                "temperature": "0.9",
+                "responseMimeType": "application/json",
+                "serviceEndpointLocationId": "us-central1"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "model": {
+                            "mode": "edit",
+                            "nested": [
+                                {
+                                    "name": "tools",
+                                    "type": "select",
+                                    "label": "Tools",
+                                    "options": [
+                                        {
+                                            "label": "Function Declarations",
+                                            "value": "functionDeclarations",
+                                            "nested": [
+                                                {
+                                                    "name": "functionDeclarations",
+                                                    "spec": [
+                                                        {
+                                                            "name": "name",
+                                                            "type": "text",
+                                                            "label": "Function Name",
+                                                            "required": true
+                                                        },
+                                                        {
+                                                            "name": "description",
+                                                            "type": "text",
+                                                            "label": "Function Description",
+                                                            "required": true
+                                                        },
+                                                        {
+                                                            "help": "Configuration of the parameters that the function accepts.",
+                                                            "name": "parameters",
+                                                            "spec": {
+                                                                "spec": [
+                                                                    "rpc://google-vertex-ai/1/parametersGeminiFunctionParameters"
+                                                                ],
+                                                                "type": "collection",
+                                                                "label": "Parameter"
+                                                            },
+                                                            "type": "array",
+                                                            "label": "Parameters",
+                                                            "required": true
+                                                        }
+                                                    ],
+                                                    "type": "array",
+                                                    "label": "Function Declarations"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "label": "Grounding",
+                                            "value": "grounding",
+                                            "nested": [
+                                                "rpc://google-vertex-ai/1/parametersGrounding"
+                                            ]
+                                        }
+                                    ],
+                                    "advanced": true
+                                }
+                            ]
+                        },
+                        "tools": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "messages": {
+                            "mode": "chose",
+                            "items": [
+                                {
+                                    "role": {
+                                        "mode": "chose",
+                                        "label": "User"
+                                    },
+                                    "files": {
+                                        "mode": "chose"
+                                    }
+                                }
+                            ]
+                        },
+                        "projectId": {
+                            "mode": "edit"
+                        },
+                        "stopSequences": {
+                            "mode": "chose"
+                        },
+                        "safetySettings": {
+                            "mode": "chose"
+                        },
+                        "responseMimeType": {
+                            "label": "JSON"
+                        },
+                        "serviceEndpointLocationId": {
+                            "mode": "chose",
+                            "label": "Iowa"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-vertex-ai"
+                            },
+                            "label": "Gemini Fixed (USER_EMAIL)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-vertex-ai",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "projectId",
+                        "type": "select",
+                        "label": "GCP Project",
+                        "required": true
+                    },
+                    {
+                        "name": "serviceEndpointLocationId",
+                        "type": "select",
+                        "label": "Region",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "us-central1",
+                                "us-west4",
+                                "northamerica-northeast1",
+                                "us-east4",
+                                "us-west1",
+                                "europe-west1",
+                                "europe-west3",
+                                "europe-west2",
+                                "europe-west4",
+                                "europe-west9",
+                                "asia-northeast3",
+                                "asia-southeast1",
+                                "asia-northeast1"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true
+                    },
+                    {
+                        "name": "messages",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "role",
+                                    "type": "select",
+                                    "label": "Role",
+                                    "options": [
+                                        {
+                                            "label": "User",
+                                            "value": "user",
+                                            "default": true
+                                        },
+                                        {
+                                            "label": "Assistant",
+                                            "value": "model"
+                                        }
+                                    ],
+                                    "required": true
+                                },
+                                {
+                                    "name": "content",
+                                    "type": "text",
+                                    "label": "Text Content",
+                                    "required": true
+                                },
+                                {
+                                    "name": "files",
+                                    "spec": {
+                                        "spec": [
+                                            {
+                                                "name": "fileType",
+                                                "type": "select",
+                                                "label": "File Type",
+                                                "options": [
+                                                    {
+                                                        "label": "Image",
+                                                        "value": "image",
+                                                        "nested": [
+                                                            {
+                                                                "name": "inputType",
+                                                                "type": "select",
+                                                                "label": "Image Input Method",
+                                                                "options": [
+                                                                    {
+                                                                        "label": "Upload a File",
+                                                                        "value": "upload",
+                                                                        "nested": [
+                                                                            {
+                                                                                "name": "fileName",
+                                                                                "type": "filename",
+                                                                                "label": "File Name",
+                                                                                "required": true,
+                                                                                "semantic": "file:name",
+                                                                                "extension": [
+                                                                                    "png",
+                                                                                    "jpeg",
+                                                                                    "jpg",
+                                                                                    "webp",
+                                                                                    "heic",
+                                                                                    "heif"
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "name": "data",
+                                                                                "type": "buffer",
+                                                                                "label": "Data",
+                                                                                "required": true,
+                                                                                "semantic": "file:data"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "label": "File URL",
+                                                                        "value": "uri",
+                                                                        "nested": [
+                                                                            {
+                                                                                "help": "The file extension/format.",
+                                                                                "name": "mime",
+                                                                                "type": "select",
+                                                                                "label": "MIME Type",
+                                                                                "options": [
+                                                                                    {
+                                                                                        "label": "PNG",
+                                                                                        "value": "png"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "JPG",
+                                                                                        "value": "jpg"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "JPEG",
+                                                                                        "value": "jpeg"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "WEBP",
+                                                                                        "value": "webp"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "HEIC",
+                                                                                        "value": "heic"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "HEIF",
+                                                                                        "value": "heif"
+                                                                                    }
+                                                                                ],
+                                                                                "required": true
+                                                                            },
+                                                                            {
+                                                                                "help": "The URL must be publicly accessible. To test this, you can try opening the URL in an anonymous tab. It must take you directly to the file.\nEnsure that the URL is not restricted from automated access. This can involve external platform settings, proxy bot-blocking, and robots.txt configuration.",
+                                                                                "name": "file_uri",
+                                                                                "type": "text",
+                                                                                "label": "File URL",
+                                                                                "required": true
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ],
+                                                                "required": true
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "label": "Video",
+                                                        "value": "video",
+                                                        "nested": [
+                                                            {
+                                                                "name": "inputType",
+                                                                "type": "select",
+                                                                "label": "Video Input Method",
+                                                                "default": "uri",
+                                                                "options": [
+                                                                    {
+                                                                        "label": "Upload a File",
+                                                                        "value": "upload",
+                                                                        "nested": [
+                                                                            {
+                                                                                "name": "fileName",
+                                                                                "type": "filename",
+                                                                                "label": "File Name",
+                                                                                "required": true,
+                                                                                "semantic": "file:name"
+                                                                            },
+                                                                            {
+                                                                                "name": "data",
+                                                                                "type": "buffer",
+                                                                                "label": "Data",
+                                                                                "required": true,
+                                                                                "semantic": "file:data"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "label": "File URL",
+                                                                        "value": "uri",
+                                                                        "nested": [
+                                                                            {
+                                                                                "help": "The file extension/format.",
+                                                                                "name": "mime",
+                                                                                "type": "select",
+                                                                                "label": "MIME Type",
+                                                                                "options": [
+                                                                                    {
+                                                                                        "label": "MP4",
+                                                                                        "value": "mp4"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "MPG",
+                                                                                        "value": "mpg"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "MPEG",
+                                                                                        "value": "mpeg"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "MOV",
+                                                                                        "value": "mov"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "AVI",
+                                                                                        "value": "avi"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "FLV",
+                                                                                        "value": "x-flv"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "WEBM",
+                                                                                        "value": "webm"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "WMV",
+                                                                                        "value": "wmv"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "3GPP",
+                                                                                        "value": "3gpp"
+                                                                                    }
+                                                                                ],
+                                                                                "required": true
+                                                                            },
+                                                                            {
+                                                                                "help": "The URL must be publicly accessible. To test this, you can try opening the URL in an anonymous tab. It must take you directly to the file.\nEnsure that the URL is not restricted from automated access. This can involve external platform settings, proxy bot-blocking, and robots.txt configuration.",
+                                                                                "name": "file_uri",
+                                                                                "type": "text",
+                                                                                "label": "File URL",
+                                                                                "required": true
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ],
+                                                                "required": true
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "label": "Audio",
+                                                        "value": "audio",
+                                                        "nested": [
+                                                            {
+                                                                "name": "inputType",
+                                                                "type": "select",
+                                                                "label": "Audio Input Method",
+                                                                "default": "uri",
+                                                                "options": [
+                                                                    {
+                                                                        "label": "Upload a File",
+                                                                        "value": "upload",
+                                                                        "nested": [
+                                                                            {
+                                                                                "name": "fileName",
+                                                                                "type": "filename",
+                                                                                "label": "File Name",
+                                                                                "required": true,
+                                                                                "semantic": "file:name"
+                                                                            },
+                                                                            {
+                                                                                "name": "data",
+                                                                                "type": "buffer",
+                                                                                "label": "Data",
+                                                                                "required": true,
+                                                                                "semantic": "file:data"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "label": "File URL",
+                                                                        "value": "uri",
+                                                                        "nested": [
+                                                                            {
+                                                                                "help": "The file extension/format.",
+                                                                                "name": "mime",
+                                                                                "type": "select",
+                                                                                "label": "MIME Type",
+                                                                                "options": [
+                                                                                    {
+                                                                                        "label": "WAV",
+                                                                                        "value": "wav"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "MP3",
+                                                                                        "value": "mp3"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "AIFF",
+                                                                                        "value": "aiff"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "AAC",
+                                                                                        "value": "aac"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "OGG Vorbis",
+                                                                                        "value": "ogg"
+                                                                                    },
+                                                                                    {
+                                                                                        "label": "FLAC",
+                                                                                        "value": "flac"
+                                                                                    }
+                                                                                ],
+                                                                                "required": true
+                                                                            },
+                                                                            {
+                                                                                "help": "The URL must be publicly accessible. To test this, you can try opening the URL in an anonymous tab. It must take you directly to the file.\nEnsure that the URL is not restricted from automated access. This can involve external platform settings, proxy bot-blocking, and robots.txt configuration.",
+                                                                                "name": "file_uri",
+                                                                                "type": "text",
+                                                                                "label": "File URL",
+                                                                                "required": true
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ],
+                                                                "required": true
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                "required": true,
+                                                "validate": true
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "File"
+                                    },
+                                    "type": "array",
+                                    "label": "Files",
+                                    "labels": {
+                                        "add": "Add file"
+                                    }
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Message"
+                        },
+                        "type": "array",
+                        "label": "Messages",
+                        "required": true
+                    },
+                    {
+                        "name": "temperature",
+                        "type": "number",
+                        "label": "Temperature",
+                        "validate": {
+                            "max": 1,
+                            "min": 0
+                        }
+                    },
+                    {
+                        "name": "maxOutputTokens",
+                        "type": "uinteger",
+                        "label": "Max Output Tokens",
+                        "validate": {
+                            "max": 8192,
+                            "min": 0
+                        }
+                    },
+                    {
+                        "name": "topK",
+                        "type": "uinteger",
+                        "label": "Top-k",
+                        "validate": {
+                            "max": 40,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "topP",
+                        "type": "number",
+                        "label": "Top-p",
+                        "validate": {
+                            "max": 1,
+                            "min": 0
+                        }
+                    },
+                    {
+                        "name": "stopSequences",
+                        "spec": {
+                            "name": "value",
+                            "type": "text",
+                            "label": "Stop Sequence"
+                        },
+                        "type": "array",
+                        "label": "Stop Sequences",
+                        "validate": {
+                            "maxItems": 5
+                        }
+                    },
+                    {
+                        "name": "responseMimeType",
+                        "type": "select",
+                        "label": "Response Format",
+                        "validate": {
+                            "enum": [
+                                "text/plain",
+                                "application/json"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "safetySettings",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "category",
+                                    "type": "select",
+                                    "label": "Safety Category",
+                                    "options": [
+                                        {
+                                            "label": "Sexually Explicit",
+                                            "value": "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+                                        },
+                                        {
+                                            "label": "Hate Speech",
+                                            "value": "HARM_CATEGORY_HATE_SPEECH"
+                                        },
+                                        {
+                                            "label": "Harassment",
+                                            "value": "HARM_CATEGORY_HARASSMENT"
+                                        },
+                                        {
+                                            "label": "Dangerous Content",
+                                            "value": "HARM_CATEGORY_DANGEROUS_CONTENT"
+                                        }
+                                    ],
+                                    "required": true
+                                },
+                                {
+                                    "name": "threshold",
+                                    "type": "select",
+                                    "label": "Threshold",
+                                    "options": [
+                                        {
+                                            "label": "Block None",
+                                            "value": "BLOCK_NONE"
+                                        },
+                                        {
+                                            "label": "Block Low and Above",
+                                            "value": "BLOCK_LOW_AND_ABOVE"
+                                        },
+                                        {
+                                            "label": "Block Medium and Above",
+                                            "value": "BLOCK_MEDIUM_AND_ABOVE"
+                                        },
+                                        {
+                                            "label": "Block High and Above",
+                                            "value": "BLOCK_ONLY_HIGH"
+                                        }
+                                    ],
+                                    "required": true
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Safety Setting"
+                        },
+                        "type": "array",
+                        "label": "Safety Settings"
+                    },
+                    {
+                        "name": "tools",
+                        "type": "select",
+                        "label": "Tools",
+                        "validate": {
+                            "enum": [
+                                "functionDeclarations",
+                                "grounding"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "responseSchema",
+                        "type": "text",
+                        "label": "Response Schema"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "predictions",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "candidates",
+                                    "spec": {
+                                        "spec": [
+                                            {
+                                                "name": "content",
+                                                "spec": [
+                                                    {
+                                                        "name": "role",
+                                                        "type": "text",
+                                                        "label": "Role"
+                                                    },
+                                                    {
+                                                        "name": "parts",
+                                                        "spec": [
+                                                            {
+                                                                "name": "text",
+                                                                "type": "text",
+                                                                "label": "Text"
+                                                            }
+                                                        ],
+                                                        "type": "array",
+                                                        "label": "Parts"
+                                                    }
+                                                ],
+                                                "type": "collection",
+                                                "label": "Content"
+                                            },
+                                            {
+                                                "name": "finishReason",
+                                                "type": "text",
+                                                "label": "Finish Reason"
+                                            },
+                                            {
+                                                "name": "safetyRatings",
+                                                "spec": {
+                                                    "spec": [
+                                                        {
+                                                            "name": "category",
+                                                            "type": "text",
+                                                            "label": "Category"
+                                                        },
+                                                        {
+                                                            "name": "probability",
+                                                            "type": "text",
+                                                            "label": "Probability"
+                                                        },
+                                                        {
+                                                            "name": "probabilityScore",
+                                                            "type": "number",
+                                                            "label": "Probability Score"
+                                                        },
+                                                        {
+                                                            "name": "severity",
+                                                            "type": "text",
+                                                            "label": "Severity"
+                                                        },
+                                                        {
+                                                            "name": "severityScore",
+                                                            "type": "number",
+                                                            "label": "Severity Score"
+                                                        }
+                                                    ],
+                                                    "type": "collection"
+                                                },
+                                                "type": "array",
+                                                "label": "Safety Ratings"
+                                            },
+                                            {
+                                                "name": "groundingMetadata",
+                                                "spec": [
+                                                    {
+                                                        "name": "webSearchQueries",
+                                                        "spec": {
+                                                            "type": "text"
+                                                        },
+                                                        "type": "array",
+                                                        "label": "Web Search Queries"
+                                                    },
+                                                    {
+                                                        "name": "searchEntryPoint",
+                                                        "type": "collection",
+                                                        "label": "Search Entry Point"
+                                                    },
+                                                    {
+                                                        "name": "groundingChunks",
+                                                        "spec": {
+                                                            "type": "collection"
+                                                        },
+                                                        "type": "array",
+                                                        "label": "Grounding Chunks"
+                                                    },
+                                                    {
+                                                        "name": "groundingSupports",
+                                                        "spec": {
+                                                            "type": "collection"
+                                                        },
+                                                        "type": "array",
+                                                        "label": "Grounding Supports"
+                                                    },
+                                                    {
+                                                        "name": "retrievalMetadata",
+                                                        "spec": [],
+                                                        "type": "collection",
+                                                        "label": "Retrieval Metadata"
+                                                    }
+                                                ],
+                                                "type": "collection",
+                                                "label": "Grounding Metadata"
+                                            }
+                                        ],
+                                        "type": "collection"
+                                    },
+                                    "type": "array",
+                                    "label": "Candidates"
+                                },
+                                {
+                                    "name": "usageMetadata",
+                                    "spec": [
+                                        {
+                                            "name": "promptTokenCount",
+                                            "type": "number",
+                                            "label": "Prompt Token Count"
+                                        },
+                                        {
+                                            "name": "candidatesTokenCount",
+                                            "type": "number",
+                                            "label": "Candidates Token Count"
+                                        },
+                                        {
+                                            "name": "totalTokenCount",
+                                            "type": "number",
+                                            "label": "Total Token Count"
+                                        },
+                                        {
+                                            "name": "promptTokensDetails",
+                                            "spec": [
+                                                {
+                                                    "name": "modality",
+                                                    "type": "text",
+                                                    "label": "Modality"
+                                                },
+                                                {
+                                                    "name": "tokenCount",
+                                                    "type": "number",
+                                                    "label": "Token Count"
+                                                }
+                                            ],
+                                            "type": "array",
+                                            "label": "Prompt Tokens Details"
+                                        },
+                                        {
+                                            "name": "candidatesTokensDetails",
+                                            "spec": [
+                                                {
+                                                    "name": "modality",
+                                                    "type": "text",
+                                                    "label": "Modality"
+                                                },
+                                                {
+                                                    "name": "tokenCount",
+                                                    "type": "number",
+                                                    "label": "Token Count"
+                                                }
+                                            ],
+                                            "type": "array",
+                                            "label": "Candidates Tokens Details"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Usage Metadata"
+                                },
+                                {
+                                    "name": "modelVersion",
+                                    "type": "text",
+                                    "label": "Model Version"
+                                },
+                                {
+                                    "name": "createTime",
+                                    "type": "date",
+                                    "label": "Create Time"
+                                },
+                                {
+                                    "name": "responseId",
+                                    "type": "text",
+                                    "label": "Response ID"
+                                }
+                            ],
+                            "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "Predictions"
+                    },
+                    {
+                        "name": "textResponse",
+                        "type": "text",
+                        "label": "Text Response"
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 4,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {
+                "type": ""
+            },
+            "mapper": {
+                "json": "{{3.textResponse}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "type": {
+                            "label": "Choose a data structure"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "json",
+                        "type": "text",
+                        "label": "JSON string",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 6,
+            "module": "google-cloud-tts:synthesizeSpeech",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 4284510
+            },
+            "mapper": {
+                "input": "{{4.script}}",
+                "voice": {
+                    "name": "en-IN-Chirp-HD-F",
+                    "ssmlGender": "FEMALE",
+                    "languageCode": "en-IN"
+                },
+                "fileName": "news_audio",
+                "audioConfig": {
+                    "audioEncoding": "MP3"
+                }
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "voice": {
+                            "nested": {
+                                "name": {
+                                    "mode": "chose",
+                                    "label": "en-IN-Chirp-HD-F [FEMALE]"
+                                },
+                                "ssmlGender": {
+                                    "mode": "chose",
+                                    "label": "Female"
+                                },
+                                "languageCode": {
+                                    "mode": "chose",
+                                    "label": "English (India)"
+                                }
+                            }
+                        },
+                        "audioConfig": {
+                            "nested": {
+                                "audioEncoding": {
+                                    "mode": "chose",
+                                    "label": "MP3"
+                                },
+                                "effectsProfileId": {
+                                    "mode": "chose"
+                                }
+                            }
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-custom"
+                            },
+                            "label": "My Google Custom connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-custom",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "input",
+                        "type": "text",
+                        "label": "Text or SSML",
+                        "required": true
+                    },
+                    {
+                        "name": "voice",
+                        "spec": [
+                            {
+                                "name": "languageCode",
+                                "type": "select",
+                                "label": "Language Code",
+                                "required": true
+                            },
+                            {
+                                "name": "name",
+                                "type": "select",
+                                "label": "Name of Voice"
+                            },
+                            {
+                                "name": "ssmlGender",
+                                "type": "select",
+                                "label": "SSML Gender",
+                                "validate": {
+                                    "enum": [
+                                        "MALE",
+                                        "FEMALE",
+                                        "NEUTRAL"
+                                    ]
+                                }
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Voice"
+                    },
+                    {
+                        "name": "audioConfig",
+                        "spec": [
+                            {
+                                "name": "audioEncoding",
+                                "type": "select",
+                                "label": "Audio Encoding",
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "LINEAR16",
+                                        "MP3",
+                                        "OGG_OPUS"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "speakingRate",
+                                "type": "number",
+                                "label": "Speaking Rate",
+                                "validate": {
+                                    "max": 4,
+                                    "min": 0.25
+                                }
+                            },
+                            {
+                                "name": "pitch",
+                                "type": "number",
+                                "label": "Speaking Pitch",
+                                "validate": {
+                                    "max": 20,
+                                    "min": -20
+                                }
+                            },
+                            {
+                                "name": "volumeGainDb",
+                                "type": "number",
+                                "label": "Volume Gain dB",
+                                "validate": {
+                                    "max": 16,
+                                    "min": -96
+                                }
+                            },
+                            {
+                                "name": "sampleRateHertz",
+                                "type": "uinteger",
+                                "label": "Sample Rate Hertz"
+                            },
+                            {
+                                "name": "effectsProfileId",
+                                "spec": {
+                                    "name": "value",
+                                    "type": "select",
+                                    "options": [
+                                        {
+                                            "label": "Smart watches and other wearables",
+                                            "value": "wearable-class-device"
+                                        },
+                                        {
+                                            "label": "Smartphones",
+                                            "value": "handset-class-device"
+                                        },
+                                        {
+                                            "label": "Earbuds or headphones",
+                                            "value": "headphone-class-device"
+                                        },
+                                        {
+                                            "label": "Small home speakers",
+                                            "value": "small-bluetooth-speaker-class-device"
+                                        },
+                                        {
+                                            "label": "Smart home speakers",
+                                            "value": "medium-bluetooth-speaker-class-device"
+                                        },
+                                        {
+                                            "label": "Home entertainment systems",
+                                            "value": "large-home-entertainment-class-device"
+                                        },
+                                        {
+                                            "label": "Car speakers",
+                                            "value": "large-automotive-class-device"
+                                        },
+                                        {
+                                            "label": "Interactive Voice Response (IVR) systems",
+                                            "value": "telephony-class-application"
+                                        }
+                                    ]
+                                },
+                                "type": "array",
+                                "label": "Effects Profile ID"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Audio Config"
+                    },
+                    {
+                        "name": "fileName",
+                        "type": "text",
+                        "label": "File Name"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 9,
+            "module": "google-drive:uploadAFile",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4286343
+            },
+            "mapper": {
+                "data": "{{6.data}}",
+                "select": "value",
+                "convert": false,
+                "filename": "audio.mp3",
+                "folderId": "/YOUR_TARGET_FOLDER_ID",
+                "destination": "drive"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "select": {
+                            "label": "Select from the list"
+                        },
+                        "folderId": {
+                            "mode": "chose",
+                            "path": [
+                                "Automazation"
+                            ]
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-restricted"
+                            },
+                            "label": "Insta bot Restricted connection (USER_EMAIL)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Enter a Folder ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "value"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "title",
+                        "type": "text",
+                        "label": "New File Name"
+                    },
+                    {
+                        "name": "filename",
+                        "type": "text",
+                        "label": "File Name",
+                        "required": true
+                    },
+                    {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Data",
+                        "required": true
+                    },
+                    {
+                        "name": "convert",
+                        "type": "boolean",
+                        "label": "Convert a File",
+                        "required": true
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "New Drive Location",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "folderId",
+                        "type": "folder",
+                        "label": "New Folder Location",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 7,
+            "module": "google-vertex-ai:generateImage",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 4281597
+            },
+            "mapper": {
+                "model": "imagegeneration@006",
+                "prompt": "{{4.image_prompt_1}}",
+                "projectId": "YOUR_GCP_PROJECT_ID",
+                "sampleCount": "1",
+                "outputOptions": {},
+                "serviceEndpointLocationId": "us-central1"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1500,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "model": {
+                            "mode": "edit"
+                        },
+                        "projectId": {
+                            "mode": "chose",
+                            "label": "Insta-Bot"
+                        },
+                        "aspectRatio": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "addWatermark": {
+                            "mode": "chose"
+                        },
+                        "enhancePrompt": {
+                            "mode": "chose"
+                        },
+                        "outputOptions": {
+                            "nested": {
+                                "mimeType": {
+                                    "mode": "chose",
+                                    "label": "Empty"
+                                }
+                            }
+                        },
+                        "safetySetting": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "includeRaiReason": {
+                            "mode": "chose"
+                        },
+                        "personGeneration": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "sampleImageStyle": {
+                            "mode": "chose",
+                            "label": "Empty"
+                        },
+                        "includeSafetyAttributes": {
+                            "mode": "chose"
+                        },
+                        "serviceEndpointLocationId": {
+                            "mode": "chose",
+                            "label": "us-central1"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-vertex-ai"
+                            },
+                            "label": "Gemini Fixed (USER_EMAIL)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-vertex-ai",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "projectId",
+                        "type": "select",
+                        "label": "GCP Project",
+                        "required": true
+                    },
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true
+                    },
+                    {
+                        "name": "prompt",
+                        "type": "text",
+                        "label": "Text Prompt",
+                        "required": true
+                    },
+                    {
+                        "name": "sampleCount",
+                        "type": "uinteger",
+                        "label": "Image Count",
+                        "required": true
+                    },
+                    {
+                        "name": "enhancePrompt",
+                        "type": "boolean",
+                        "label": "Enhance Prompt"
+                    },
+                    {
+                        "name": "storageUri",
+                        "type": "url",
+                        "label": "Storage URI"
+                    },
+                    {
+                        "name": "addWatermark",
+                        "type": "boolean",
+                        "label": "Add Watermark"
+                    },
+                    {
+                        "name": "seed",
+                        "type": "uinteger",
+                        "label": "Seed"
+                    },
+                    {
+                        "name": "negativePrompt",
+                        "type": "text",
+                        "label": "Negative Prompt"
+                    },
+                    {
+                        "name": "aspectRatio",
+                        "type": "select",
+                        "label": "Aspect Ratio",
+                        "validate": {
+                            "enum": [
+                                "1:1",
+                                "9:16",
+                                "16:9",
+                                "3:4",
+                                "4:3"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "outputOptions",
+                        "spec": [
+                            {
+                                "name": "mimeType",
+                                "type": "select",
+                                "label": "Mime Type",
+                                "validate": {
+                                    "enum": [
+                                        "image/png",
+                                        "image/jpeg"
+                                    ]
+                                }
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Output Options"
+                    },
+                    {
+                        "name": "sampleImageStyle",
+                        "type": "select",
+                        "label": "Sample Image Style",
+                        "validate": {
+                            "enum": [
+                                "photograph",
+                                "digital_art",
+                                "landscape",
+                                "sketch",
+                                "watercolor",
+                                "cyberpunk",
+                                "pop_art"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "personGeneration",
+                        "type": "select",
+                        "label": "Person Generation",
+                        "validate": {
+                            "enum": [
+                                "dont_allow",
+                                "allow_adult",
+                                "allow_all"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "safetySetting",
+                        "type": "select",
+                        "label": "Safety Setting",
+                        "validate": {
+                            "enum": [
+                                "block_low_and_above",
+                                "block_medium_and_above",
+                                "block_only_high",
+                                "block_none"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "includeRaiReason",
+                        "type": "boolean",
+                        "label": "Include Rai Reason"
+                    },
+                    {
+                        "name": "includeSafetyAttributes",
+                        "type": "boolean",
+                        "label": "Include Safety Attributes"
+                    },
+                    {
+                        "name": "serviceEndpointLocationId",
+                        "type": "select",
+                        "label": "Region",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 10,
+            "module": "google-drive:uploadAFile",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 4286343
+            },
+            "mapper": {
+                "data": "{{7.predictions[].imageData}}",
+                "select": "value",
+                "convert": false,
+                "filename": "image.png",
+                "folderId": "/YOUR_TARGET_FOLDER_ID",
+                "destination": "drive"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1800,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "select": {
+                            "label": "Select from the list"
+                        },
+                        "folderId": {
+                            "mode": "chose",
+                            "path": [
+                                "Automazation"
+                            ]
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-restricted"
+                            },
+                            "label": "Insta bot Restricted connection (USER_EMAIL)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Enter a Folder ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "value"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "title",
+                        "type": "text",
+                        "label": "New File Name"
+                    },
+                    {
+                        "name": "filename",
+                        "type": "text",
+                        "label": "File Name",
+                        "required": true
+                    },
+                    {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Data",
+                        "required": true
+                    },
+                    {
+                        "name": "convert",
+                        "type": "boolean",
+                        "label": "Convert a File",
+                        "required": true
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "New Drive Location",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "folderId",
+                        "type": "folder",
+                        "label": "New Folder Location",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 8,
+            "module": "creatomate:RenderTemplate",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": 4285422
+            },
+            "mapper": {
+                "template_id": "3aa73e78-cb09-4fb7-98e6-1aaf6a25a0ba",
+                "modifications": {
+                    "Image-BSC.source": "{{10.webContentLink}}",
+                    "Video-DHM.source": "{{9.webContentLink}}"
+                }
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2100,
+                    "y": 0
+                },
+                "restore": {
+                    "expect": {
+                        "template_id": {
+                            "mode": "chose",
+                            "label": "Highlighted Subtitles"
+                        },
+                        "extra_modifications": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "creatomate"
+                            },
+                            "label": "My Creatomate connection (Default Project)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:creatomate",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "template_id",
+                        "type": "select",
+                        "label": "Template ID",
+                        "required": true
+                    },
+                    {
+                        "name": "modifications",
+                        "spec": [
+                            {
+                                "name": "Image-BSC.source",
+                                "type": "text",
+                                "label": "Image-BSC"
+                            },
+                            {
+                                "name": "Video-DHM.source",
+                                "type": "text",
+                                "label": "Video-DHM"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Modifications",
+                        "required": true
+                    },
+                    {
+                        "name": "extra_modifications",
+                        "spec": [
+                            {
+                                "name": "key",
+                                "type": "text",
+                                "label": "Attribute",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value",
+                                "required": true
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Extra Modifications"
+                    },
+                    {
+                        "name": "render_scale",
+                        "type": "number",
+                        "label": "Render Scale"
+                    },
+                    {
+                        "name": "metadata",
+                        "type": "text",
+                        "label": "Metadata"
+                    },
+                    {
+                        "name": "webhook_url",
+                        "type": "text",
+                        "label": "Webhook URL"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
